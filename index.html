@@ -1,1 +1,87 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090f20"><meta name="robots" content="noindex,follow"><title>تجربة التطبيق | CyberTrace</title><link rel="manifest" href="/experience/manifest.webmanifest"><link rel="icon" href="/experience/icon-192.svg"><link rel="stylesheet" href="/experience/ui.css"><script type="module" src="/experience/ui.mjs"></script><link rel="apple-touch-icon" sizes="180x180" href="/experience/apple-touch-icon.png"></head><body><main><header><img class="brand" src="/experience/icon-192.svg" alt="" width="72" height="72"><a href="/">← العودة إلى المنصة</a><h1>تجربة التطبيق</h1><p>التثبيت · التدريب دون اتصال · مظهر موسمي اختياري</p></header><section><h2>تثبيت CyberTrace</h2><p>من قائمة المتصفح اختر تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية إذا توفر الخيار.</p><div class="actions"><button id="install-app" hidden>تثبيت التطبيق</button><button id="prepare-offline">تجهيز الدليل دون اتصال</button></div><p id="install-status" class="status" role="status"></p><p><a href="/experience/offline.html">فتح دليل التدريب العام ←</a></p><small>لا تُخزّن هذه الميزة الحسابات أو الملاحظات أو النتائج أو طلبات API. المختبرات الكاملة والمزامنة تحتاج اتصالًا.</small></section><section><h2>هوية موسمية</h2><label><input id="seasonal-toggle" type="checkbox"> تفعيل هوية شهر التوعية السيبرانية في أكتوبر تلقائيًا</label><label for="preview-season">معاينة مؤقتة</label><select id="preview-season"><option value="auto">وفق تفضيلي</option><option value="ramadan">رمضان</option><option value="eid">العيد</option><option value="awareness">التوعية السيبرانية</option><option value="none">الشكل الأصلي</option></select><p id="season-status" role="status" class="status"></p><small>الشعار محفوظ كما هو؛ تتغير أيقونة التبويب فقط. تواريخ رمضان والعيد تحتاج اعتمادًا، وأيقونة التطبيق المثبّت قد لا تتحدث.</small></section><section><h2>مساعد تدريبي — نموذج محلي</h2><p>تلميحات معدة مسبقًا وليست إجابات ذكاء اصطناعي. لا إرسال لأي بيانات ولا تكلفة استخدام.</p><div class="actions"><button data-hint="start">كيف أبدأ؟</button><button data-hint="error">راجع الخطأ</button><button data-hint="evidence">وثّق الدليل</button></div><p id="hint-answer" role="status" class="status"></p><small>المساعد المتصل بنموذج AI يحتاج تحقق الحساب وحدود استخدام خادمية قبل الإتاحة.</small></section></main></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090f20">
+<meta name="robots" content="noindex,follow">
+<title>مركز التطبيق | CyberTrace</title>
+<link rel="manifest" href="/experience/manifest.webmanifest">
+<link rel="icon" href="/experience/icon-192.svg">
+<link rel="stylesheet" href="/experience/ui.css">
+<script type="module" src="/experience/ui.mjs"></script>
+<link rel="apple-touch-icon" sizes="180x180" href="/experience/apple-touch-icon.png">
+</head>
+<body>
+<main>
+  <header class="hero">
+    <a class="back" href="/">العودة إلى المنصة</a>
+    <div class="hero-title">
+      <img class="brand" src="/experience/icon-192.png" alt="" width="64" height="64">
+      <div>
+        <h1><bdi>CyberTrace</bdi></h1>
+        <p>حلّل الأدلة واتخذ قرار الاستجابة في سيناريوهات تحقيق تحاكي العمل الأمني.</p>
+      </div>
+    </div>
+  </header>
+  <nav class="destinations" aria-label="روابط التدريب">
+    <a class="destination" href="/?view=library"><strong>مكتبة القضايا</strong><span>اختر قضية وابدأ من الأدلة المتاحة.</span></a>
+    <a class="destination" href="/?view=soc"><strong>مناوبات SOC</strong><span>راجع التنبيهات وحدّد أولويات الاستجابة.</span></a>
+  </nav>
+  <div class="features">
+    <section aria-labelledby="install-heading">
+      <h2 id="install-heading">تثبيت التطبيق</h2>
+      <p id="install-description">افتح التطبيق من شاشتك الرئيسية للوصول إلى التدريب بسرعة.</p>
+      <button id="install-app" class="primary" type="button" hidden>تثبيت التطبيق</button>
+      <div id="install-help">
+        <details>
+          <summary>خطوات التثبيت على iPhone وiPad</summary>
+          <p>في Safari، افتح قائمة المشاركة واختر «إضافة إلى الشاشة الرئيسية»، ثم اضغط «إضافة».</p>
+        </details>
+        <details>
+          <summary>خطوات التثبيت على Android والكمبيوتر</summary>
+          <p>من قائمة المتصفح، اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية» عند ظهور الخيار.</p>
+        </details>
+      </div>
+      <p id="installation-status" class="status" role="status"></p>
+    </section>
+    <section aria-labelledby="offline-heading">
+      <h2 id="offline-heading">دليل التدريب دون اتصال</h2>
+      <p>احفظ دليل التدريب العام على هذا الجهاز. يتطلب فتح المختبرات ومزامنة التقدّم اتصالًا بالإنترنت.</p>
+      <div class="actions">
+        <button id="prepare-offline" type="button">تجهيز الدليل دون اتصال</button>
+        <a class="action-link" href="/experience/offline.html">فتح الدليل</a>
+      </div>
+      <p id="install-status" class="status" role="status"></p>
+    </section>
+  </div>
+  <section>
+    <h2>تلميحات التدريب</h2>
+    <p>إرشادات قصيرة تساعدك على البدء ومراجعة الأدلة.</p>
+    <div class="actions">
+      <button type="button" data-hint="start">كيف أبدأ؟</button>
+      <button type="button" data-hint="error">راجع الخطأ</button>
+      <button type="button" data-hint="evidence">وثّق الدليل</button>
+    </div>
+    <p id="hint-answer" role="status" class="status"></p>
+  </section>
+  <section>
+    <h2>المظهر الموسمي</h2>
+    <label>
+      <input id="seasonal-toggle" type="checkbox">
+      تفعيل هوية شهر التوعية السيبرانية في أكتوبر تلقائيًا
+    </label>
+    <label for="preview-season">معاينة مؤقتة</label>
+    <select id="preview-season">
+      <option value="auto">وفق تفضيلي</option>
+      <option value="ramadan">رمضان</option>
+      <option value="eid">العيد</option>
+      <option value="awareness">التوعية السيبرانية</option>
+      <option value="none">الشكل الأصلي</option>
+    </select>
+    <p id="season-status" role="status" class="status"></p>
+    <small>تُطبّق المعاينة على أيقونة التبويب.</small>
+  </section>
+</main>
+</body>
+</html>
