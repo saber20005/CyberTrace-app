@@ -1,56 +1,116 @@
 :root {
   color-scheme: dark;
-  --accent: #9dcaff;
-  --accent-light: #c7ddff;
-  --tint: #122f53;
-  --highlight-border: #306398;
+  --background: #111318;
+  --surface: #191c23;
+  --border: #363d48;
+  --border-strong: #687382;
+  --text: #f2f0ed;
+  --muted: #b9c0cb;
+  --accent: #d5a56c;
+  --accent-light: #f0c68f;
+  --on-accent: #191613;
+  --gold-border: #846743;
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: #090f20; color: #e7efff; font: 16px/1.65 system-ui, sans-serif; }
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 16px/1.75 "Cairo", system-ui, sans-serif;
+}
 main { max-width: 960px; margin: auto; padding: clamp(16px, 4vw, 40px); }
-a { color: var(--accent); overflow-wrap: anywhere; }
-header, section, .destination { padding: clamp(16px, 3vw, 26px); border: 1px solid #30415e; border-radius: 16px; background: #111d32; }
+a { color: var(--accent-light); overflow-wrap: anywhere; }
+header, section, .destination {
+  padding: clamp(16px, 3vw, 26px);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
 section, .hero, .destinations { margin-block-end: 16px; }
-.hero { background: linear-gradient(135deg, var(--tint), #111d32 76%); border-color: var(--highlight-border); }
-.hero-title { display: flex; align-items: center; gap: 16px; margin-block-start: 18px; }
-.hero-title > div { min-width: 0; }
-.hero-title p { margin-block-end: 0; }
-.brand { flex: none; width: 64px; height: 64px; border: 1px solid var(--highlight-border); border-radius: 16px; }
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(18px, 4vw, 36px);
+  background: linear-gradient(126deg, #30251a, var(--surface) 68%);
+  border-color: var(--gold-border);
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-block-start: -155px;
+  inset-inline-end: -135px;
+  width: 420px;
+  aspect-ratio: 1;
+  background: repeating-radial-gradient(circle, transparent 0 28px, #d5a56c28 29px 30px);
+  mask-image: linear-gradient(to bottom, black, transparent 88%);
+  pointer-events: none;
+}
 .back { display: inline-flex; align-items: center; min-height: 44px; text-underline-offset: .2em; }
+.hero-title { margin-block-start: clamp(12px, 3vw, 24px); }
+.hero-title p { max-width: 46ch; margin-block: .75rem 0; }
+.brand-signature { display: flex; align-items: center; flex-wrap: wrap; gap: clamp(12px, 3vw, 22px); }
+.brand-emblem {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: clamp(56px, 11vw, 84px);
+  aspect-ratio: 1;
+  border: 1px solid var(--gold-border);
+  border-radius: 18px;
+  background: #191613;
+}
+.brand-emblem img { display: block; width: 82%; height: auto; }
 h1, h2 { margin: 0; line-height: 1.35; }
-h1 { font-size: clamp(1.5rem, 5vw, 2.6rem); }
+h1 { font-size: clamp(1.9rem, 6.3vw, 4.125rem); font-weight: 800; }
+h1 span { color: var(--accent-light); }
 h2 { font-size: 1.23rem; }
 p { margin: .65rem 0; }
-p, small { color: #c5d7ec; }
+p, small { color: var(--muted); }
 .destinations, .features { display: grid; gap: 16px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.destination { display: grid; gap: 4px; color: var(--accent-light); text-decoration: none; }
+.destination {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 12px;
+  text-decoration: none;
+}
+.destination-primary { background: #282117; border-color: var(--gold-border); }
 .destination strong { font-size: 1.1rem; }
-.destination span { color: #c5d7ec; }
+.destination span:not(.destination-arrow) { grid-column: 1; color: var(--muted); }
+.destination-arrow { grid-column: 2; grid-row: 1 / span 2; font-size: 1.375rem; }
 .destination:hover, details:hover { border-color: var(--accent); }
 button, select, .action-link {
-  font: inherit; border: 1px solid #5276aa; background: #192f52; color: #fff;
-  border-radius: 10px; min-height: 44px; padding: 8px 12px;
+  font: inherit;
+  border: 1px solid var(--border-strong);
+  background: #20242c;
+  color: var(--text);
+  border-radius: 9px;
+  min-height: 44px;
+  padding: 8px 12px;
 }
 button, summary { cursor: pointer; }
 button:disabled { opacity: .6; cursor: wait; }
-.primary { background: var(--accent); border-color: var(--accent); color: #090f20; font-weight: 700; }
+.primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 800; }
+.primary:hover:not(:disabled) { background: var(--accent-light); }
 .action-link { display: inline-flex; align-items: center; text-decoration: none; }
-:where(a, button, select, input, summary):focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+:where(a, button, select, input, summary):focus-visible { outline: 3px solid var(--accent-light); outline-offset: 3px; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 12px; }
 .status { color: var(--accent-light); }
 .status:empty { margin: 0; }
-.guide-state { border-inline-start: 2px solid #5276aa; padding-inline-start: 10px; }
+.guide-state { border-inline-start: 2px solid var(--border-strong); padding-inline-start: 10px; }
 .guide-state[data-ready="true"] { border-color: var(--accent); color: var(--accent-light); }
-details { margin-block: 8px; padding-inline: 10px; border: 1px solid #30415e; border-radius: 8px; }
+details { margin-block: 8px; padding-inline: 10px; border: 1px solid var(--border); border-radius: 9px; }
 summary { min-height: 44px; padding-block: 8px; }
 label { display: block; margin-block: 10px; }
 input { accent-color: var(--accent); }
-html[data-experience-season="ramadan"] header, html[data-experience-season="eid"] header { border-color: #d7bc77; }
-html[data-experience-season="awareness"] header { border-color: #79c7ff; }
-@media (max-width: 620px) {
+html[data-experience-season="ramadan"] .hero, html[data-experience-season="eid"] .hero { border-color: #d7bc77; }
+html[data-experience-season="awareness"] .hero { border-color: #79c7ff; }
+@media (max-width: 700px) {
   .features { grid-template-columns: 1fr; gap: 0; }
 }
-@media (max-width: 400px) {
+@media (max-width: 480px) {
   .destinations { grid-template-columns: 1fr; gap: 8px; }
-  .hero-title { gap: 12px; }
+  .hero::before { inset-inline-end: -285px; }
 }
