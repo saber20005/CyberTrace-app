@@ -39,6 +39,8 @@ button:disabled { opacity: .6; cursor: wait; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 12px; }
 .status { color: var(--accent-light); }
 .status:empty { margin: 0; }
+.guide-state { border-inline-start: 2px solid #5276aa; padding-inline-start: 10px; }
+.guide-state[data-ready="true"] { border-color: var(--accent); color: var(--accent-light); }
 details { margin-block: 8px; padding-inline: 10px; border: 1px solid #30415e; border-radius: 8px; }
 summary { min-height: 44px; padding-block: 8px; }
 label { display: block; margin-block: 10px; }
