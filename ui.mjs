@@ -1,4 +1,5 @@
 import { CACHE, PUBLIC_GUIDE } from './policy.mjs';
+import { savePublicGuide } from './public-guide.mjs';
 import { readSeasonal, writeSeasonal, applySeasonal } from './seasonal.mjs';
 
 const $ = id => document.getElementById(id);
@@ -68,24 +69,68 @@ function waitForActivation(worker) {
 }
 
 const prepareButton = $('prepare-offline');
+const readiness = $('offline-readiness');
+const workerUrl = new URL('/experience/sw.mjs', location.origin).href;
+const supportsOffline = 'serviceWorker' in navigator && 'caches' in window;
+let saveInProgress = false;
+let statusRevision = 0;
+
+async function guideIsReady() {
+  const registration = await navigator.serviceWorker.getRegistration('/');
+  if (registration?.active?.scriptURL !== workerUrl) return false;
+  return Boolean(await caches.match(PUBLIC_GUIDE, { cacheName: CACHE }));
+}
+
+function reportGuideState(ready) {
+  readiness.dataset.ready = String(ready);
+  readiness.textContent = ready ? 'الدليل محفوظ على هذا الجهاز.' : 'الدليل غير محفوظ على هذا الجهاز.';
+  prepareButton.textContent = ready ? 'تحديث الدليل المحفوظ' : 'تجهيز الدليل دون اتصال';
+}
+
+async function checkGuide() {
+  if (saveInProgress) return;
+  const revision = ++statusRevision;
+  try {
+    const ready = await guideIsReady();
+    if (revision === statusRevision) reportGuideState(ready);
+  } catch {
+    if (revision === statusRevision) readiness.textContent = 'تعذّر التحقق من النسخة المحفوظة.';
+  }
+}
+
+if (supportsOffline) {
+  void checkGuide();
+  window.addEventListener('pageshow', checkGuide);
+} else {
+  readiness.textContent = 'هذا المتصفح لا يدعم حفظ الدليل دون اتصال.';
+  prepareButton.disabled = true;
+}
+
 prepareButton.addEventListener('click', async () => {
+  saveInProgress = true;
+  ++statusRevision;
   prepareButton.disabled = true;
   offlineStatus.textContent = 'جارٍ تجهيز دليل التدريب العام…';
   try {
-    if (!('serviceWorker' in navigator) || !('caches' in window)) {
-      offlineStatus.textContent = 'هذا المتصفح لا يدعم تجهيز الدليل دون اتصال.';
-      return;
-    }
-    const registration = await navigator.serviceWorker.register('/experience/sw.mjs', {
+    const registration = await navigator.serviceWorker.register(workerUrl, {
       scope: '/', type: 'module', updateViaCache: 'none',
     });
-    if (!registration.active) await waitForActivation(registration.installing || registration.waiting);
-    const cachedGuide = await caches.match(PUBLIC_GUIDE, { cacheName: CACHE });
-    if (!cachedGuide) throw new Error('Offline guide unavailable');
+    if (registration.active?.scriptURL === workerUrl) {
+      await savePublicGuide(location.origin);
+    } else {
+      await waitForActivation(registration.installing || registration.waiting);
+    }
+    if (!await guideIsReady()) throw new Error('Offline guide unavailable');
+    reportGuideState(true);
     offlineStatus.textContent = 'تم تجهيز الدليل العام. يمكنك فتحه دون اتصال من هذا المتصفح.';
   } catch {
-    offlineStatus.textContent = 'تعذّر تجهيز الدليل. تحقّق من اتصالك وحاول مجددًا.';
+    const ready = await guideIsReady().catch(() => false);
+    reportGuideState(ready);
+    offlineStatus.textContent = ready
+      ? 'تعذّر تحديث الدليل. ما زالت النسخة المحفوظة متاحة.'
+      : 'تعذّر تجهيز الدليل. تحقّق من اتصالك وحاول مجددًا.';
   } finally {
+    saveInProgress = false;
     prepareButton.disabled = false;
   }
 });
