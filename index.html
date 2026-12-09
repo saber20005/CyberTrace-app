@@ -3,11 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#090f20">
+<meta name="theme-color" content="#111318">
 <meta name="robots" content="noindex,follow">
 <title>مركز التطبيق | CyberTrace</title>
 <link rel="manifest" href="/experience/manifest.webmanifest">
 <link rel="icon" href="/experience/icon-192.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&amp;display=optional">
 <link rel="stylesheet" href="/experience/ui.css">
 <script type="module" src="/experience/ui.mjs"></script>
 <link rel="apple-touch-icon" sizes="180x180" href="/experience/apple-touch-icon.png">
@@ -17,16 +20,24 @@
   <header class="hero">
     <a class="back" href="/">العودة إلى المنصة</a>
     <div class="hero-title">
-      <img class="brand" src="/experience/icon-192.png" alt="" width="64" height="64">
-      <div>
-        <h1><bdi>CyberTrace</bdi></h1>
-        <p>حلّل الأدلة واتخذ قرار الاستجابة في سيناريوهات تحقيق تحاكي العمل الأمني.</p>
+      <div class="brand-signature">
+        <span class="brand-emblem"><img src="/experience/brand-mark.svg" alt="" width="56" height="56"></span>
+        <h1><bdi>Cyber<span>Trace</span></bdi></h1>
       </div>
+      <p>حلّل الأدلة واتخذ قرار الاستجابة في سيناريوهات تحاكي التحقيقات الأمنية.</p>
     </div>
   </header>
   <nav class="destinations" aria-label="روابط التدريب">
-    <a class="destination" href="/?view=library"><strong>مكتبة القضايا</strong><span>اختر قضية وابدأ من الأدلة المتاحة.</span></a>
-    <a class="destination" href="/?view=soc"><strong>مناوبات SOC</strong><span>راجع التنبيهات وحدّد أولويات الاستجابة.</span></a>
+    <a class="destination destination-primary" href="/?view=library">
+      <strong>مكتبة القضايا</strong>
+      <span>اختر قضية وابدأ من الأدلة المتاحة.</span>
+      <span class="destination-arrow" aria-hidden="true">←</span>
+    </a>
+    <a class="destination" href="/?view=soc">
+      <strong>مناوبات <bdi>SOC</bdi></strong>
+      <span>راجع التنبيهات وحدّد أولويات الاستجابة.</span>
+      <span class="destination-arrow" aria-hidden="true">←</span>
+    </a>
   </nav>
   <div class="features">
     <section aria-labelledby="install-heading">
@@ -47,7 +58,7 @@
     </section>
     <section aria-labelledby="offline-heading">
       <h2 id="offline-heading">دليل التدريب دون اتصال</h2>
-      <p>احفظ دليل التدريب العام على هذا الجهاز. يتطلب فتح المختبرات ومزامنة التقدّم اتصالًا بالإنترنت.</p>
+      <p>احفظ دليل التدريب العام على هذا الجهاز. يتطلب فتح القضايا والمناوبات ومزامنة التقدّم اتصالًا بالإنترنت.</p>
       <p id="offline-readiness" class="guide-state">جارٍ التحقق من النسخة المحفوظة…</p>
       <div class="actions">
         <button id="prepare-offline" aria-describedby="offline-readiness" type="button">تجهيز الدليل دون اتصال</button>
