@@ -7,45 +7,63 @@ const installStatus = $('installation-status');
 const offlineStatus = $('install-status');
 const installButton = $('install-app');
 const installHelp = $('install-help');
+const installDescription = $('install-description');
+const shortcutHelp = $('shortcut-help');
+const browserDescription = installDescription.textContent;
 const standalone = window.matchMedia('(display-mode: standalone)');
 const isStandalone = () => standalone.matches || navigator.standalone === true;
 let installPrompt;
+let installedDuringVisit = false;
 
-function showInstalled() {
-  installPrompt = undefined;
-  installButton.hidden = true;
-  installHelp.hidden = true;
-  $('install-description').textContent = 'أنت تستخدم التطبيق المثبّت.';
-  installStatus.textContent = '';
+function renderInstallState() {
+  const usingApp = isStandalone();
+  const installed = usingApp || installedDuringVisit;
+  if (installed) installPrompt = undefined;
+  installButton.hidden = !installPrompt;
+  installHelp.hidden = installed;
+  shortcutHelp.hidden = !installed;
+
+  if (usingApp) {
+    installDescription.textContent = 'أنت تستخدم التطبيق المثبّت.';
+    installStatus.textContent = '';
+  } else if (installedDuringVisit) {
+    installDescription.textContent = 'افتح التطبيق من الشاشة الرئيسية أو قائمة التطبيقات.';
+  } else {
+    installDescription.textContent = browserDescription;
+  }
 }
 
-if (isStandalone()) showInstalled();
-standalone.addEventListener('change', () => {
-  if (isStandalone()) showInstalled();
-});
+renderInstallState();
+standalone.addEventListener('change', renderInstallState);
 window.addEventListener('beforeinstallprompt', event => {
   event.preventDefault();
-  if (isStandalone()) return;
+  if (isStandalone() || installedDuringVisit) return;
   installPrompt = event;
-  installButton.hidden = false;
+  renderInstallState();
 });
-window.addEventListener('appinstalled', showInstalled);
+window.addEventListener('appinstalled', () => {
+  installedDuringVisit = true;
+  if (!isStandalone()) installStatus.textContent = 'تم تثبيت التطبيق.';
+  renderInstallState();
+});
 
 installButton.addEventListener('click', async () => {
   if (!installPrompt) return;
   const prompt = installPrompt;
   installPrompt = undefined;
-  installButton.hidden = true;
+  renderInstallState();
   try {
     await prompt.prompt();
     const { outcome } = await prompt.userChoice;
-    if (!installHelp.hidden) {
+    if (!isStandalone() && !installedDuringVisit) {
       installStatus.textContent = outcome === 'accepted'
         ? 'تم قبول طلب التثبيت.'
         : 'يمكنك تثبيت التطبيق لاحقًا من قائمة المتصفح.';
     }
   } catch {
-    installStatus.textContent = 'استخدم قائمة المتصفح لتثبيت التطبيق.';
+    if (!isStandalone() && !installedDuringVisit) {
+      installStatus.textContent = 'استخدم قائمة المتصفح لتثبيت التطبيق.';
+    }
   }
 });
 
