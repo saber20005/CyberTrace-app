@@ -8,6 +8,7 @@ export function requestKind(request, origin) {
   if (request.mode !== 'navigate') return null;
   if (url.pathname === PUBLIC_GUIDE) return 'guide';
   if (url.pathname === '/' || url.pathname === '/index.html') return 'home';
+  if (url.pathname === '/experience/' || url.pathname === '/experience/index.html') return 'hub';
   return null;
 }
 export function seasonalChoice(enabled, date = new Date()) {
