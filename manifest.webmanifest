@@ -38,6 +38,14 @@
     {
       "name": "دليل التدريب العام",
       "url": "/experience/offline.html"
+    },
+    {
+      "name": "مكتبة القضايا",
+      "url": "/?view=library"
+    },
+    {
+      "name": "مناوبات SOC",
+      "url": "/?view=soc"
     }
   ]
 }
