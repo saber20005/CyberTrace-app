@@ -9,13 +9,24 @@ self.addEventListener('activate', event => {
     for (const key of await caches.keys()) if(key.startsWith('cybertrace-public-guide-') && key!==CACHE) await caches.delete(key);
   })());
 });
+function readSavedGuide() {
+  const url = new URL(PUBLIC_GUIDE, self.location.origin);
+  return caches.match(url.href, { cacheName: CACHE });
+}
+
 self.addEventListener('fetch', event => {
-  const kind=requestKind(event.request,self.location.origin);
-  if(!kind)return;
-  event.respondWith((async()=>{
-    const cached=()=>caches.open(CACHE).then(c=>c.match(new URL(PUBLIC_GUIDE,self.location.origin).href));
-    if(kind==='guide'){const guide=await cached();if(guide)return guide;}
-    try{return await fetch(event.request);}
-    catch{const guide=await cached();return guide||Response.error();}
+  const kind = requestKind(event.request, self.location.origin);
+  if (!kind) return;
+
+  event.respondWith((async () => {
+    if (kind === 'guide') {
+      const guide = await readSavedGuide();
+      if (guide) return guide;
+    }
+    try {
+      return await fetch(event.request);
+    } catch {
+      return (await readSavedGuide()) || Response.error();
+    }
   })());
 });
